@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example._starhotel.Controller.gm_two_controller"
+            prefWidth="1000.0" prefHeight="650.0">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Department KPI Dashboard" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Department:"/>
+            <ComboBox fx:id="cmbDepartment" prefWidth="160"/>
+            <Button fx:id="btnRefresh" text="Refresh"/>
+            <Button fx:id="btnDownloadReport" text="Download Report"/>
+        </HBox>
+    </top>
+
+    <center>
+        <GridPane hgap="10" vgap="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <!-- Chart 1 -->
+            <BarChart fx:id="chart1" title="Chart 1"
+                      GridPane.rowIndex="0" GridPane.columnIndex="0">
+                <xAxis>
+                    <CategoryAxis label="X"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Y"/>
+                </yAxis>
+            </BarChart>
+
+            <!-- Chart 2 -->
+            <PieChart fx:id="chart2" title="Chart 2"
+                      GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <!-- Chart 3 -->
+            <LineChart fx:id="chart3" title="Chart 3"
+                       GridPane.rowIndex="1" GridPane.columnIndex="0">
+                <xAxis>
+                    <CategoryAxis label="X"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Y"/>
+                </yAxis>
+            </LineChart>
+
+            <!-- Chart 4 -->
+            <LineChart fx:id="chart4" title="Chart 4"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1">
+                <xAxis>
+                    <CategoryAxis label="X"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Y"/>
+                </yAxis>
+            </LineChart>
+        </GridPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="5" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Summary:"/>
+            <Label fx:id="lblSummaryText" wrapText="true"/>
+        </HBox>
+    </bottom>
+</BorderPane>
